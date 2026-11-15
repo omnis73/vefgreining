@@ -144,6 +144,6 @@
   "lang": "en",
   "html": "<div class=\"entry-content\">\n<p class=\"wp-block-paragraph\">On February 24 2022 Russia invaded Ukraine. I monitor the progress in a series of dashboards which combine daily updates from Ukrainian Armed Forces with visually confirmed equipment losses of both sides.<br/><br/>Link to my Mastodon profile where I share content on the war:</p>\n<a href=\"https://masto.ai/@ragnarbjartur\" rel=\"me\">Mastodon</a>\n<p></p>\n<iframe allowfullscreen=\"\" frameborder=\"0\" height=\"1500\" src=\"https://datastudio.google.com/embed/reporting/dfbcec47-7b01-400e-ab21-de8eb98c8f3a/page/IzToC\" style=\"border:0\" width=\"100%\"></iframe>\n </div>",
   "en_title": "Ukraine War Dashboards",
-  "notice": "The dashboard has a new home at <a href=\"https://ukraine.vefgreining.com\">ukraine.vefgreining.com</a>, updated at least twice a day in English, Ukrainian and Russian. The original version is below."
+  "notice": "The dashboard has a new home at <a href=\"https://ukraine.vefgreining.is\">ukraine.vefgreining.is</a>, updated at least twice a day in English, Ukrainian and Russian. The original version is below."
  }
 ]

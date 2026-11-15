@@ -183,7 +183,7 @@ FLAG_UA = ('<svg class="flag-ua" viewBox="0 0 3 2" aria-hidden="true"><rect widt
 
 def nav_links(page_dir, lang, home, cur):
     t = UI[lang]
-    ua = f'<a class="nav-ua" href="https://ukraine.vefgreining.com" lang="en" data-track="dashboard_click">{FLAG_UA}{t["ua_nav"]}</a>'
+    ua = f'<a class="nav-ua" href="https://ukraine.vefgreining.is" lang="en" data-track="dashboard_click">{FLAG_UA}{t["ua_nav"]}</a>'
     if lang == "en":
         # English visitors come for the dashboard: it leads, the consulting site stays in the background
         return "\n      ".join([ua, f'<a href="{home}#about">{t["about"]}</a>', f'<a href="{home}#contact">{t["contact"]}</a>'])
@@ -654,7 +654,7 @@ def build_404():
     write("404.html", fix(page("", "is", "Síða fannst ekki — Vefgreining", "Síðan fannst ekki.", "/404.html", body)), "is" if SPLIT else None)
     if SPLIT:
         body = f"""<div class="notfound wrap"><h1>Page not found</h1>
-<p>The address may have changed when the site was rebuilt. Try the <a href="/">home page</a>, or the <a href="https://ukraine.vefgreining.com/" data-track="dashboard_click">Ukraine war dashboard</a>.</p>
+<p>The address may have changed when the site was rebuilt. Try the <a href="/">home page</a>, or the <a href="https://ukraine.vefgreining.is/" data-track="dashboard_click">Ukraine war dashboard</a>.</p>
 <p lang="is">Síðan fannst ekki. Íslenski vefurinn er á <a href="{BASE['is']}/">vefgreining.is</a>.</p></div>"""
         write("404.html", fix(page("en/", "en", "Page not found — Vefgreining", "Page not found.", "/404.html", body)), "en")
 
@@ -688,7 +688,7 @@ def build_meta_combined():
     if not ARTICLES:
         # Old article addresses: the dashboard article goes to the dashboard, the rest to the home page
         ua = next(p["path"] for p in POSTS if "ukraine" in p["path"])
-        rules = [(f"/{ua}*", "https://ukraine.vefgreining.com/"), (f"/{ua.rstrip('/')}", "https://ukraine.vefgreining.com/")] + rules
+        rules = [(f"/{ua}*", "https://ukraine.vefgreining.is/"), (f"/{ua.rstrip('/')}", "https://ukraine.vefgreining.is/")] + rules
         rules += [("/news/*", "/"), ("/news", "/"), ("/en/news/*", "/en/"), ("/en/news", "/en/")]
         rules += [(f"/{y}/*", "/") for y in sorted({p["path"][:4] for p in POSTS})]
     write("_redirects", "".join(f"{a} {b} 301\n" for a, b in rules))
@@ -698,7 +698,7 @@ def build_meta_combined():
     if not ARTICLES:
         ua = next(p["path"] for p in POSTS if "ukraine" in p["path"])
         years = "|".join(sorted({p["path"][:4] for p in POSTS}))
-        ht += [f"RewriteRule ^{ua.rstrip('/')}/?$ https://ukraine.vefgreining.com/ [R=301,L]",
+        ht += [f"RewriteRule ^{ua.rstrip('/')}/?$ https://ukraine.vefgreining.is/ [R=301,L]",
                "RewriteRule ^en/news(/.*)?$ /en/ [R=301,L]", "RewriteRule ^news(/.*)?$ / [R=301,L]",
                f"RewriteRule ^({years})/ / [R=301,L]"]
     ht += [f"RewriteRule ^category/ {n} [R=301,L]", f"RewriteRule ^feed/?$ {'/feed.xml' if ARTICLES else '/'} [R=301,L]",
@@ -744,7 +744,7 @@ def build_meta_split():
     old = [("/category/*", news), ("/feed/*", feed), ("/feed", feed), ("/news/page/*", news),
            ("/greinar/*", news), ("/blog/*", news)]
     # WordPress login/admin and theme demo addresses are not redirected: they return 404 so scanners see them as gone
-    ua_dash = "https://ukraine.vefgreining.com/"
+    ua_dash = "https://ukraine.vefgreining.is/"
     first = []
     if not ARTICLES:
         # Old article addresses: the dashboard article goes to the dashboard, the rest to the home page
