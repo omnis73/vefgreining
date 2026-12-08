@@ -124,14 +124,27 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 </header>
 
 <nav class="nav" aria-label="On this page">
-  <a href="#register">Register</a><a href="#agenda">Agenda</a><a href="#resort">The resort</a><a href="#practical">Practical information</a>
+  <a href="#agenda">Agenda</a><a href="#rooms">Your room</a><a href="#resort">The resort</a><a href="#practical">Practical information</a><a href="#register">Register</a>
 </nav>
 
 <main>
-<section class="band" id="register">
+<section class="band" id="agenda">
   <div class="wrap">
-    <h2>1. Register</h2>
-    <p class="lead">Tell us when you arrive and leave, and which room you need. Borncut handles the hotel reservation for you at our group rate. Please register by <b>15 January 2027</b>.</p>
+    <h2>1. Agenda</h2>
+    <ol class="agenda">
+      <li><div class="d">5 March<small>Friday</small></div><div><h3>Arrival and group dinner</h3><p>Check in at Kirimaya from 15:00 and join us for dinner in the evening.</p></div></li>
+      <li><div class="d">6 March<small>Saturday</small></div><div><h3>Sales partner session and Celebration Dinner</h3><p>A full day of working sessions with our sales partners, followed by the group Celebration Dinner.</p></div></li>
+      <li><div class="d">7 March<small>Sunday</small></div><div><h3>Golf, team activities and group dinner</h3><p>A round on the Jack Nicklaus championship course or team activities at the resort, followed by a group dinner.</p><span class="tag">Bringing your own golf clubs? Tick the box in the form.</span></div></li>
+      <li><div class="d">8 March<small>Monday</small></div><div><h3>Departure</h3><p>Check-out is at 12:00. For those continuing to VIV Asia, Borncut will help organise shared transport to Bangkok.</p><span class="tag">Going on to VIV Asia? Tick the box in the form.</span></div></li>
+      <li class="viv"><div class="d">10–12 March<small>Wed to Fri</small></div><div><h3>VIV Asia, Bangkok</h3><p>Some of us continue to VIV Asia at IMPACT, Bangkok. Join us there if you are attending.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="rooms" style="background:var(--stone)">
+  <div class="wrap">
+    <h2>2. Your room</h2>
+    <p class="lead">Borncut reserves your room at our group rate when you register. Choose a single or a double room in the form below.</p>
 
     <div class="rooms">
       <article class="room">
@@ -153,31 +166,6 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     </div>
     <p class="pay"><b>Payment:</b> the room is paid directly to the hotel when you check out. Flights are booked and paid by each participant.</p>
 
-    <div class="formwrap" style="margin-top:44px">
-      <div>
-        <h3>Registration form</h3>
-        <div class="intro">
-          <div><p>It takes about two minutes. Borncut will confirm your hotel booking closer to the event.</p>
-          <p class="hint">Questions? Contact Ingolfur Gudmundsson at ig@borncut.com.</p></div>
-          <a class="btn" href="https://tally.so/r/Kp68yk">Open the registration form</a>
-        </div>
-      </div>
-      <div class="tally"><iframe data-tally-src="https://tally.so/embed/Kp68yk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Borncut Sales Partner Meeting 2027 – Registration"></iframe></div>
-<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="agenda" style="background:var(--stone)">
-  <div class="wrap">
-    <h2>2. Agenda</h2>
-    <ol class="agenda">
-      <li><div class="d">5 March<small>Friday</small></div><div><h3>Arrival and group dinner</h3><p>Check in at Kirimaya from 15:00 and join us for dinner in the evening.</p></div></li>
-      <li><div class="d">6 March<small>Saturday</small></div><div><h3>Sales partner session and Celebration Dinner</h3><p>A full day of working sessions with our sales partners, followed by the group Celebration Dinner.</p></div></li>
-      <li><div class="d">7 March<small>Sunday</small></div><div><h3>Golf, team activities and group dinner</h3><p>A round on the Jack Nicklaus championship course or team activities at the resort, followed by a group dinner.</p><span class="tag">Bringing your own golf clubs? Tick the box in the form.</span></div></li>
-      <li><div class="d">8 March<small>Monday</small></div><div><h3>Departure</h3><p>Check-out is at 12:00. For those continuing to VIV Asia, Borncut will help organise shared transport to Bangkok.</p><span class="tag">Going on to VIV Asia? Tick the box in the form.</span></div></li>
-      <li class="viv"><div class="d">10–12 March<small>Wed to Fri</small></div><div><h3>VIV Asia, Bangkok</h3><p>Some of us continue to VIV Asia at IMPACT, Bangkok. Join us there if you are attending.</p></div></li>
-    </ol>
   </div>
 </section>
 
@@ -212,6 +200,25 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
       <div><h3>Check-in and check-out</h3><p>Check-in from 15:00. Check-out by 12:00.</p></div>
       <div><h3>Getting there</h3><p>Fly into Bangkok (Suvarnabhumi or Don Mueang). The resort is about a two-hour drive from the city. Add your arrival flight to the form and we will help coordinate shared transfers to the resort.</p></div>
       <div><h3>Contact</h3><p>Ingolfur Gudmundsson, Director of Business Development<br>ig@borncut.com</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="register">
+  <div class="wrap">
+    <h2>4. Register</h2>
+    <p class="lead">Tell us when you arrive and leave, and which room you need. Please register by <b>15 January 2027</b>.</p>
+    <div class="formwrap" style="margin-top:28px">
+      <div>
+        <h3>Registration form</h3>
+        <div class="intro">
+          <div><p>It takes about two minutes. Borncut will confirm your hotel booking closer to the event.</p>
+          <p class="hint">Questions? Contact Ingolfur Gudmundsson at ig@borncut.com.</p></div>
+          <a class="btn" href="https://tally.so/r/Kp68yk">Open the registration form</a>
+        </div>
+      </div>
+      <div class="tally"><iframe data-tally-src="https://tally.so/embed/Kp68yk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Borncut Sales Partner Meeting 2027 – Registration"></iframe></div>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
     </div>
   </div>
 </section>
