@@ -60,13 +60,11 @@ a{color:inherit}
 .room ul{margin:10px 0 0;padding-left:18px;color:var(--mute)}
 .pay{border-left:4px solid var(--yel);padding:4px 0 4px 16px;margin:18px 0 0;max-width:72ch}
 /* form */
-.formwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:860px){.formwrap{grid-template-columns:minmax(0,1fr)}}
-/* Tally embed: its text does not follow dark mode, so keep it on a light card */
-.tally{background:#fff;color-scheme:light;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px)}
-.tally iframe{display:block}
+.formwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.formwrap .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.formwrap .intro p{margin:0}
 form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
 .req{color:#c0392b}
@@ -80,7 +78,8 @@ textarea{min-height:84px}
 .total span{white-space:nowrap}
 .err{color:#c0392b;font-size:14px;min-height:1em;margin-top:6px}
 .done{display:none;padding:18px;border-radius:10px;background:var(--stone)}
-fieldset{border:0;padding:0;margin:0}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 12px}
+fieldset legend{grid-column:1/-1}
 legend{font-weight:700;font-size:15px;margin:14px 0 0;padding:0}
 /* agenda */
 .agenda{list-style:none;padding:0;margin:28px 0 0;border-top:4px solid var(--ink)}
@@ -105,6 +104,9 @@ legend{font-weight:700;font-size:15px;margin:14px 0 0;padding:0}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:24px}
 .info div{border-top:3px solid var(--ink);padding-top:12px}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+/* Tally embed: its text does not follow dark mode, so keep it on a light card */
+.tally{background:#fff;color-scheme:light;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px)}
+.tally iframe{display:block}
 </style>
 </head>
 <body>
@@ -154,9 +156,11 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     <div class="formwrap" style="margin-top:44px">
       <div>
         <h3>Registration form</h3>
-        <p>It takes about two minutes. You will receive a confirmation by email, and Borncut will confirm your hotel booking closer to the event.</p>
-        <p><a class="btn" href="https://tally.so/r/Kp68yk">Open the registration form</a></p>
-        <p class="hint">Questions? Contact Ingolfur Gudmundsson at ig@borncut.com.</p>
+        <div class="intro">
+          <div><p>It takes about two minutes. Borncut will confirm your hotel booking closer to the event.</p>
+          <p class="hint">Questions? Contact Ingolfur Gudmundsson at ig@borncut.com.</p></div>
+          <a class="btn" href="https://tally.so/r/Kp68yk">Open the registration form</a>
+        </div>
       </div>
       <div class="tally"><iframe data-tally-src="https://tally.so/embed/Kp68yk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Borncut Sales Partner Meeting 2027 – Registration"></iframe></div>
 <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
