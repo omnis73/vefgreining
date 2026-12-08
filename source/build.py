@@ -766,6 +766,20 @@ def build_meta_split():
     for lang, rules in (("is", rules_is), ("en", rules_en)):
         write("_redirects", "".join(f"{a} {b} 301\n" for a, b in rules), lang)
 
+# Pages kept as-is outside the generated site, per domain: source/static/<domain>/ is copied unchanged.
+# They are left out of the sitemap and menus, and the paths below get a noindex header.
+STATIC = os.path.join(HERE, "static")
+NOINDEX = {"is": ["/borncut/*"], "en": []}
+
+def copy_static():
+    if not SPLIT: return
+    for lang in ("is", "en"):
+        src = os.path.join(STATIC, DOMAIN[lang])
+        if os.path.isdir(src): shutil.copytree(src, os.path.join(OUT, DOMAIN[lang]), dirs_exist_ok=True)
+        if NOINDEX[lang]:
+            with open(os.path.join(OUT, DOMAIN[lang], "_headers"), "a", encoding="utf-8") as f:
+                for x in NOINDEX[lang]: f.write(f"\n{x}\n  X-Robots-Tag: noindex, nofollow\n")
+
 def copy_assets():
     if SPLIT:
         for lang in ("is", "en"): copy_assets_to(os.path.join(OUT, DOMAIN[lang]))
@@ -790,4 +804,5 @@ if __name__ == "__main__":
     if ARTICLES: build_posts()
     build_static_pages(); build_404()
     build_meta_split() if SPLIT else build_meta_combined()
+    copy_static()
     print("built", OUT, "preview (combined)" if PREVIEW else "production: " + " + ".join(DOMAIN.values()))

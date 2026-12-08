@@ -9,3 +9,6 @@
 
 /wp-content/*
   Cache-Control: public, max-age=2592000
+
+/borncut/*
+  X-Robots-Tag: noindex, nofollow
