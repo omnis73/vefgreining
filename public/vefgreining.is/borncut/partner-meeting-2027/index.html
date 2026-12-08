@@ -51,7 +51,8 @@ a{color:inherit}
 /* rooms */
 .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin:28px 0 8px}
 .room{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.room .pics{display:grid;grid-template-columns:2fr 1fr;height:220px;gap:3px}
+.room .pics{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:minmax(0,1fr);height:220px;flex:none;overflow:hidden;gap:3px}
+.room .pics img{min-height:0}
 .room .body{padding:20px 22px 22px}
 .price{font-size:34px;font-weight:800;white-space:nowrap}
 .price small{font-size:15px;font-weight:600;color:var(--mute)}
