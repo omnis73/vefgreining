@@ -36,7 +36,7 @@ a{color:inherit}
 .draft b{font-weight:800}
 /* hero */
 .hero{position:relative;min-height:min(78vh,640px);display:grid;align-items:end;color:#fff}
-.hero img{position:absolute;inset:0}
+.hero>img{position:absolute;inset:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,14,.05) 30%,rgba(10,20,14,.78))}
 .hero .wrap{position:relative;z-index:1;width:100%}
 .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;max-width:17ch}
@@ -103,7 +103,12 @@ legend{font-weight:700;font-size:15px;margin:14px 0 0;padding:0}
 @media(max-width:760px){.golf{grid-template-columns:1fr}}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:24px}
 .info div{border-top:3px solid var(--ink);padding-top:12px}
-footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+footer p{margin:0}
+.flogo{width:140px;height:auto}
+:root[data-theme=dark] .flogo{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flogo{filter:brightness(0) invert(1)}}
+.hero .hlogo{width:clamp(150px,16vw,210px);height:auto;margin-bottom:clamp(18px,3vw,32px)}
 /* Tally embed: its text does not follow dark mode, so keep it on a light card */
 .tally{background:#fff;color-scheme:light;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px)}
 .tally iframe{display:block}
@@ -116,6 +121,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <header class="hero">
   <img src="img/hero-atta-lake.jpg" alt="The atta Lakeside Resort Suite building at Kirimaya, on a lake below the forested mountains of Khao Yai">
   <div class="band" style="position:relative;z-index:1;width:100%"><div class="wrap">
+    <img class="hlogo" src="img/borncut-logo-white.png" alt="Borncut">
     <h1>Borncut welcomes you to its Sales Partner Meeting in Thailand</h1>
     <p class="sub">Our sales partners meet every two years. In 2027 we gather at Kirimaya Golf Spa Resort in Khao Yai, just before VIV Asia in Bangkok.</p>
     <div class="facts"><span>5–8 March 2027</span><span>Kirimaya, Khao Yai, Thailand</span><span>About 2 hours from Bangkok</span></div>
@@ -135,8 +141,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
       <li><div class="d">5 March<small>Friday</small></div><div><h3>Arrival and group dinner</h3><p>Check in at Kirimaya from 15:00 and join us for dinner in the evening.</p></div></li>
       <li><div class="d">6 March<small>Saturday</small></div><div><h3>Sales partner session and Celebration Dinner</h3><p>A full day of working sessions with our sales partners, followed by the group Celebration Dinner.</p></div></li>
       <li><div class="d">7 March<small>Sunday</small></div><div><h3>Golf, team activities and group dinner</h3><p>A round on the Jack Nicklaus championship course or team activities at the resort, followed by a group dinner.</p><span class="tag">Bringing your own golf clubs? Tick the box in the form.</span></div></li>
-      <li><div class="d">8 March<small>Monday</small></div><div><h3>Departure</h3><p>Check-out is at 12:00. For those continuing to VIV Asia, Borncut will help organise shared transport to Bangkok.</p><span class="tag">Going on to VIV Asia? Tick the box in the form.</span></div></li>
-      <li class="viv"><div class="d">10–12 March<small>Wed to Fri</small></div><div><h3>VIV Asia, Bangkok</h3><p>Some of us continue to VIV Asia at IMPACT, Bangkok. Join us there if you are attending.</p></div></li>
+      <li><div class="d">8 March<small>Monday</small></div><div><h3>Departure</h3><p>Check-out is at 12:00.</p><span class="tag">Going on to VIV Asia? Tick the box in the form.</span></div></li>
+      <li class="viv"><div class="d">10–12 March<small>Wed to Fri</small></div><div><h3>VIV Asia, Bangkok</h3><p>Some of us continue to VIV Asia at IMPACT, Bangkok. If you tick the VIV Asia box in the form, Borncut will provide a complimentary ticket and tell you which hotel the Borncut team is staying at. Please book your own hotel in Bangkok.</p></div></li>
     </ol>
   </div>
 </section>
@@ -186,7 +192,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
       <div>
         <h3 style="font-size:26px">Golf</h3>
         <p>Kirimaya's 18-hole championship course was designed by Jack Nicklaus and recently renovated. It plays from 4,875 yards (ladies' tees) to 7,170 yards (tournament tees), against the backdrop of the Khao Yai mountains.</p>
-        <p class="mute">Borncut arranges tee times and caddies (caddies are compulsory at Kirimaya). Bring your own clubs if you like; otherwise we will arrange rental sets. The clubhouse has locker rooms and a pro shop.</p>
+        <p class="mute">Borncut pays the green fee and caddie for Sunday's round (caddies are compulsory at Kirimaya). Tell us in the form whether you will bring your own clubs. The clubhouse has locker rooms and a pro shop.</p>
       </div>
     </div>
   </div>
@@ -198,7 +204,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     <div class="info">
       <div><h3>Hotel</h3><p>Kirimaya Golf Spa Resort, atta Lakeside Resort Suite<br>1/3 Moo 6, Thanarat Road, Moo Si, Pak Chong, Nakhon Ratchasima 30130, Thailand<br><a href="https://www.kirimaya.com/resorts/atta/">kirimaya.com</a></p></div>
       <div><h3>Check-in and check-out</h3><p>Check-in from 15:00. Check-out by 12:00.</p></div>
-      <div><h3>Getting there</h3><p>Fly into Bangkok (Suvarnabhumi or Don Mueang). The resort is about a two-hour drive from the city. Add your arrival flight to the form and we will help coordinate shared transfers to the resort.</p></div>
+      <div><h3>Getting there</h3><p>Fly into Bangkok (Suvarnabhumi or Don Mueang). The resort is about a two-hour drive from the city. Borncut will send you suggestions for the best ways to get to the resort. Add your arrival flight to the form: if many of you arrive at the same time, we may arrange shared transport.</p></div>
       <div><h3>Contact</h3><p>Ingolfur Gudmundsson, Director of Business Development<br>ig@borncut.com</p></div>
     </div>
   </div>
@@ -207,7 +213,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <section class="band" id="register">
   <div class="wrap">
     <h2>4. Register</h2>
-    <p class="lead">Tell us when you arrive and leave, and which room you need. Please register by <b>15 January 2027</b>.</p>
+    <p class="lead">Tell us when you arrive and leave, and which room you need. Please register by <b>1 January 2027</b>.</p>
     <div class="formwrap" style="margin-top:28px">
       <div>
         <h3>Registration form</h3>
@@ -224,7 +230,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 </section>
 </main>
 
-<footer><a href="https://www.borncut.com/" style="color:inherit">Borncut A/S · borncut.com</a> · Photos: Kirimaya Co., Ltd. · Draft for review, December 2026</footer>
+<footer><a href="https://www.borncut.com/" title="borncut.com"><img class="flogo" src="img/borncut-logo.png" alt="Borncut"></a><p>Photos: Kirimaya Golf Spa Resort, from kirimaya.com and the Kirimaya brochure. © Kirimaya Co., Ltd., used with permission.</p></footer>
 
 
 </body>
