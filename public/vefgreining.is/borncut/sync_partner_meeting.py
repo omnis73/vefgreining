@@ -21,8 +21,8 @@ if 'data-tally-src' not in s:
     i = s.rfind('<script>'); j = s.find('</script>', i) + len('</script>')
     if "getElementById('reg')" in s[i:j]: s = s[:i] + s[j:]
 assert s.count('</style>') == 1; s = s.replace('</style>', CSS)
-s = re.sub(r'(<div class="draft"><b>Draft for review.</b>)[^<]*',
-           r'\1 Photos are from the Kirimaya brochure. The registration form below is the live Tally form.', s)
+# Live page: no draft banner
+s = re.sub(r'<div class="draft">.*?</div>\n?', '', s, count=1, flags=re.S)
 s = s.replace('<footer>Borncut A/S ·', '<footer><a href="https://www.borncut.com/" style="color:inherit">Borncut A/S · borncut.com</a> ·', 1)
 s = re.sub(r'(<footer>)(<img class="flogo"[^>]*>)', r'\1<a href="https://www.borncut.com/" title="borncut.com">\2</a>', s, count=1)
 os.makedirs(DST, exist_ok=True)
