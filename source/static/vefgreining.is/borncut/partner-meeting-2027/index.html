@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Borncut Sales Partner Meeting 2027</title>
-<meta name="claude:search" content="Draft event page for a sales partner meeting at a golf and spa resort in Khao Yai, Thailand, in March 2027. Visitors read the agenda, see the two room options with prices, browse resort amenities and fill in a registration form. Lakeside photography, forest-green bands and a calm one-column form, like a corporate event microsite.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Registration, agenda and hotel information for the Borncut Sales Partner Meeting at Kirimaya Golf Spa Resort, Khao Yai, Thailand, 5–8 March 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +104,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 </head>
 <body>
 
-<div class="draft"><b>Draft for review.</b> Photos are from the Kirimaya brochure. The form below is a preview; the live Tally form is at tally.so/r/Kp68yk and will be embedded on borncut.com.</div>
+<div class="draft"><b>Draft for review.</b> Photos are from the Kirimaya brochure. The registration form below is the live Tally form.</div>
 
 <header class="hero">
   <img src="img/hero-atta-lake.jpg" alt="The atta Lakeside Resort Suite building at Kirimaya, on a lake below the forested mountains of Khao Yai">
@@ -154,35 +153,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
         <p><a class="btn" href="https://tally.so/r/Kp68yk">Open the registration form</a></p>
         <p class="hint">Questions? Contact Ingolfur Gudmundsson at ig@borncut.com.</p>
       </div>
-      <form id="reg" novalidate>
-        <div class="row">
-          <div><label for="fn">First name <span class="req">*</span></label><input type="text" id="fn" autocomplete="given-name" required></div>
-          <div><label for="ln">Last name <span class="req">*</span></label><input type="text" id="ln" autocomplete="family-name" required></div>
-        </div>
-        <label for="co">Company <span class="req">*</span></label><input type="text" id="co" autocomplete="organization" required>
-        <label for="em">Email <span class="req">*</span></label><input type="email" id="em" autocomplete="email" required>
-        <div class="row">
-          <div><label for="arr">Arrival date <span class="req">*</span></label><input type="date" id="arr" value="2027-03-05" min="2027-03-03" max="2027-03-08" required></div>
-          <div><label for="dep">Departure date <span class="req">*</span></label><input type="date" id="dep" value="2027-03-08" min="2027-03-06" max="2027-03-10" required></div>
-        </div>
-        <fieldset>
-          <legend>Room type <span class="req">*</span></legend>
-          <label class="choice"><input type="radio" name="room" value="110" checked><span><b>Single room</b>, atta One-Bedroom Suite, 110 EUR per night</span></label>
-          <label class="choice"><input type="radio" name="room" value="220"><span><b>Double room</b>, atta Two-Bedroom Suite, 220 EUR per night</span></label>
-        </fieldset>
-        <div id="shareBox" hidden><label for="sh">Who will share the double room with you?</label><input type="text" id="sh"></div>
-        <div class="total" id="total" aria-live="polite"></div>
-        <fieldset>
-          <legend>Programme</legend>
-          <label class="choice"><input type="checkbox" id="clubs"><span>I will bring my own golf clubs <span class="hint" style="display:block">For golf and team activities on Sunday 7 March.</span></span></label>
-          <label class="choice"><input type="checkbox" id="viv"><span>I will attend VIV Asia in Bangkok <span class="hint" style="display:block">10–12 March 2027. Helps us plan shared transport to Bangkok on 8 March.</span></span></label>
-        </fieldset>
-        <label for="fl">Flight arrival in Bangkok (airport, date, time and flight number), if known</label><input type="text" id="fl">
-        <label for="diet">Dietary requirements or other notes</label><textarea id="diet"></textarea>
-        <div class="err" id="err"></div>
-        <button class="btn" type="submit">Send registration</button>
-        <div class="done" id="done" role="status"></div>
-      </form>
+      <div class="tally"><iframe data-tally-src="https://tally.so/embed/Kp68yk?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Borncut Sales Partner Meeting 2027 – Registration"></iframe></div>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
     </div>
   </div>
 </section>
@@ -236,32 +208,8 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 </section>
 </main>
 
-<footer>Borncut A/S · Photos: Kirimaya Co., Ltd. · Draft for review, December 2026</footer>
+<footer><a href="https://www.borncut.com/" style="color:inherit">Borncut A/S · borncut.com</a> · Photos: Kirimaya Co., Ltd. · Draft for review, December 2026</footer>
 
-<script>
-{
-const f=document.getElementById('reg'),arr=document.getElementById('arr'),dep=document.getElementById('dep'),
-tot=document.getElementById('total'),err=document.getElementById('err'),done=document.getElementById('done'),
-share=document.getElementById('shareBox');
-const nights=()=>{const a=new Date(arr.value+'T00:00'),d=new Date(dep.value+'T00:00');return Math.round((d-a)/864e5)};
-const rate=()=>+f.querySelector('input[name=room]:checked').value;
-function upd(){
-  share.hidden=rate()!==220;
-  const n=nights();
-  if(!arr.value||!dep.value||!(n>0)){tot.textContent='Choose a departure date after your arrival date.';return}
-  tot.innerHTML='Estimated room cost: <span>'+n+' night'+(n>1?'s':'')+' × '+rate()+' EUR = '+(n*rate())+' EUR</span>, paid at the hotel on departure.';
-}
-f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
-f.addEventListener('submit',e=>{
-  e.preventDefault();
-  const miss=['fn','ln','co','em','arr','dep'].filter(id=>!document.getElementById(id).value.trim());
-  if(miss.length){err.textContent='Please fill in all fields marked *.';document.getElementById(miss[0]).focus();return}
-  if(!document.getElementById('em').checkValidity()){err.textContent='Please check the email address.';return}
-  if(!(nights()>0)){err.textContent='Your departure date must be after your arrival date.';return}
-  err.textContent='';done.style.display='block';
-  done.textContent='Preview only: nothing was sent. Register with the live form at tally.so/r/Kp68yk.';
-});
-}
-</script>
+
 </body>
 </html>
